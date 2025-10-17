@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For my dear friend 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+  html,body{height:100%}
+  body{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow:hidden;
+    transition:background 600ms ease;
+  }
+  .card{
+    width:100%;
+    max-width:420px;
+    height:calc(100vh - 40px);
+    padding:18px;
+    border-radius:16px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  h1{color:#fff;font-size:1.9rem;line-height:1.15;margin-bottom:10px;text-shadow:0 6px 18px rgba(0,0,0,0.12)}
+  p{color:#fff;font-size:1.05rem;margin-bottom:16px;opacity:0.95}
+  .btn{
+    width:86%;
+    max-width:300px;
+    padding:14px 18px;
+    border-radius:30px;
+    border:0;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    margin:8px 0;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    background:rgba(255,255,255,0.95);
+    color:#333;
+  }
+  .btn.small{width:60%;padding:11px}
+  .hidden{display:none}
+  .float-teddy{
+    position:absolute;
+    width:80px;
+    max-width:20%;
+    opacity:0.92;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+    transform-origin:center;
+    animation:floaty 6s ease-in-out infinite;
+    z-index:0;
+  }
+  .teddy-large{
+    width:52%;
+    max-width:300px;
+    border-radius:12px;
+    filter:drop-shadow(0 20px 35px rgba(0,0,0,0.25));
+    margin-bottom:12px;
+    z-index:1;
+  }
+  @keyframes floaty {
+    0%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-18px) rotate(3deg)}
+    100%{transform:translateY(0) rotate(-3deg)}
+  }
+  .confetti,.emoji-fall{
+    position:absolute;
+    font-size:20px;
+    will-change:transform,opacity;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+    animation:rise linear forwards;
+  }
+  @keyframes rise {
+    from{transform:translateY(0) scale(1);opacity:1}
+    to{transform:translateY(-110vh) scale(.8);opacity:0}
+  }
+  .glow{ text-shadow:0 6px 22px rgba(255,255,255,0.25), 0 0 30px rgba(255,102,178,0.18); font-weight:700; }
+  @media (max-width:360px){
+    h1{font-size:1.6rem}
+    .float-teddy{width:72px}
+    .teddy-large{width:64%}
+  }
+</style>
+</head>
+<body>
+
+<!-- audio (preload) -->
+<audio id="music" preload="auto" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4e2b17b8b1.mp3?filename=soft-piano-melody-110059.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1 -->
+<div id="page1" class="card">
+  <img class="float-teddy" id="p1t1" src="https://cdn.pixabay.com/photo/2014/12/10/10/04/teddy-562960_1280.jpg" style="left:6%;top:10%">
+  <img class="float-teddy" id="p1t2" src="https://cdn.pixabay.com/photo/2015/06/04/16/22/teddy-bear-797577_640.jpg" style="right:6%;top:20%;transform:scale(.95)">
+  <h1>For my dear friend 💖</h1>
+  <p>A tiny surprise made with lots of love... Tap Enter to open it 🎀</p>
+  <button class="btn" id="enterBtn">Enter 🎀</button>
+</div>
+
+<!-- Mood page -->
+<div id="mood" class="card hidden">
+  <img class="float-teddy" id="mT" src="https://cdn.pixabay.com/photo/2015/06/04/16/22/teddy-bear-797577_640.jpg" style="left:6%;top:8%;width:72px;opacity:.86">
+  <h1>Naraj ho? 😔</h1>
+  <p>Tell me honestly</p>
+  <button class="btn" id="yesBtn">Yes 😢</button>
+  <button class="btn" id="noBtn">No 😅</button>
+</div>
+
+<!-- Yes result -->
+<div id="yes" class="card hidden">
+  <img class="float-teddy" src="https://cdn.pixabay.com/photo/2014/12/10/10/04/teddy-562960_1280.jpg" style="left:10%;top:10%;width:78px;opacity:.9">
+  <h1>Sorry na yaar 🥺💐</h1>
+  <p>I want to make it up with something sweet</p>
+  <button class="btn" id="toFinalFromYes">Here’s something for you 💝</button>
+  <button class="btn small" id="backFromYes">⬅️ Back</button>
+</div>
+
+<!-- No result -->
+<div id="no" class="card hidden">
+  <img class="float-teddy" src="https://cdn.pixabay.com/photo/2015/06/04/16/22/teddy-bear-797577_640.jpg" style="right:10%;top:12%;width:78px;opacity:.9">
+  <h1>Ok 😅</h1>
+  <p>Then let’s make today extra special!</p>
+  <button class="btn" id="toFinalFromNo">Here’s something for you 💝</button>
+  <button class="btn small" id="backFromNo">⬅️ Back</button>
+</div>
+
+<!-- Final -->
+<div id="final" class="card hidden">
+  <img id="bigTeddy" class="teddy-large" src="https://cdn.pixabay.com/photo/2014/12/10/10/04/teddy-562960_1280.jpg" alt="teddy">
+  <h1 class="glow">🎉 Happy Birthday, Mahii 🎂</h1>
+  <p style="max-width:90%;margin:auto;">
+    You’re that little sparkle that makes every moment shine brighter.<br><br>
+    May your days be as soft as smiles,<br>
+    and your dreams as true as your heart.<br><br>
+    You deserve every good thing this world can give 💫<br><br>
+    <em>This isn’t just a wish... it’s a small piece of happiness made only for you 💕</em>
+  </p>
+  <button class="btn" id="replayBtn">Play Again</button>
+</div>
+
+<script>
+  // cached DOM
+  const pageIds = ['page1','mood','yes','no','final'];
+  const music = document.getElementById('music');
+
+  // elements
+  const enterBtn = document.getElementById('enterBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const toFinalFromYes = document.getElementById('toFinalFromYes');
+  const toFinalFromNo = document.getElementById('toFinalFromNo');
+  const backFromYes = document.getElementById('backFromYes');
+  const backFromNo = document.getElementById('backFromNo');
+  const replayBtn = document.getElementById('replayBtn');
+
+  let confettiTimer = null;
+
+  // helper to show a page id and set background
+  function showPage(id){
+    pageIds.forEach(pid => {
+      const el = document.getElementById(pid);
+      if(el) el.classList.toggle('hidden', pid !== id);
+    });
+
+    // backgrounds per page
+    if(id === 'page1') document.body.style.background = "linear-gradient(135deg,#ffd6e7,#a2d2ff)";
+    else if(id === 'mood') document.body.style.background = "linear-gradient(135deg,#f6d1e6,#d7f1ff)";
+    else if(id === 'yes') document.body.style.background = "linear-gradient(135deg,#ffdfe8,#fff7f0)";
+    else if(id === 'no') document.body.style.background = "linear-gradient(135deg,#d6f5ff,#e6e6ff)";
+    else if(id === 'final') {
+      document.body.style.background = "linear-gradient(135deg,#89f7fe,#66a6ff)";
+      startFinalEffects();
+    } else {
+      document.body.style.background = "linear-gradient(135deg,#ffd6e7,#a2d2ff)";
+    }
+
+    // stop final effects for non-final pages
+    if(id !== 'final') stopFinalEffects();
+  }
+
+  // start and stop confetti/music (final page)
+  function startFinalEffects(){
+    // start music if not already playing
+    try {
+      music.currentTime = 0;
+      // play returns a Promise; ignore rejection since user initiated click
+      music.play().catch(()=>{ /* ignored */ });
+    } catch(e){ /* ignore */ }
+
+    // spawn emojis upward
+    stopFinalEffects(); // clear any old timer
+    const icons = ["✨","🎊","💫","🌸","🎈","💖"];
+    confettiTimer = setInterval(() => {
+      const el = document.createElement('div');
+      el.className = Math.random() > 0.5 ? 'confetti' : 'emoji-fall';
+      el.style.left = (6 + Math.random()*88) + 'vw';
+      el.style.top = '92vh';
+      el.style.fontSize = (14 + Math.random()*26) + 'px';
+      el.style.opacity = 1;
+      el.style.animationDuration = (3 + Math.random()*3) + 's';
+      el.innerText = icons[Math.floor(Math.random()*icons.length)];
+      document.body.appendChild(el);
+      // remove after animation ends
+      setTimeout(()=>{ try{ el.remove(); }catch(e){} }, 7000);
+    }, 280);
+    // also add a couple of floating teddy images (temporary)
+    for(let i=0;i<3;i++){
+      const t = document.createElement('img');
+      t.src = (i%2===0)
+        ? 'https://cdn.pixabay.com/photo/2015/06/04/16/22/teddy-bear-797577_640.jpg'
+        : 'https://cdn.pixabay.com/photo/2014/12/10/10/04/teddy-562960_1280.jpg';
+      t.className = 'float-teddy';
+      t.style.left = (8 + i*28) + '%';
+      t.style.top = (6 + i*7) + '%';
+      t.style.width = (70 - i*10) + 'px';
+      t.style.opacity = 0.95;
+      document.body.appendChild(t);
+      setTimeout(()=>{ try{ t.remove(); }catch(e){} }, 5200);
+    }
+  }
+
+  function stopFinalEffects(){
+    if(confettiTimer) { clearInterval(confettiTimer); confettiTimer = null; }
+    // remove any leftover emoji/confetti elements
+    document.querySelectorAll('.confetti, .emoji-fall').forEach(n => n.remove());
+    // also stop music
+    try { music.pause(); music.currentTime = 0; } catch(e){}
+  }
+
+  // event wiring
+  enterBtn && enterBtn.addEventListener('click', ()=> showPage('mood'));
+  yesBtn && yesBtn.addEventListener('click', ()=> showPage('yes'));
+  noBtn && noBtn.addEventListener('click', ()=> showPage('no'));
+  toFinalFromYes && toFinalFromYes.addEventListener('click', ()=> showPage('final'));
+  toFinalFromNo && toFinalFromNo.addEventListener('click', ()=> showPage('final'));
+  backFromYes && backFromYes.addEventListener('click', ()=> showPage('mood'));
+  backFromNo && backFromNo.addEventListener('click', ()=> showPage('mood'));
+  replayBtn && replayBtn.addEventListener('click', ()=> {
+    // restart final effects
+    stopFinalEffects();
+    startFinalEffects();
+  });
+
+  // show first page initially
+  showPage('page1');
+
+  // safety: ensure stopped when leaving the page/unload
+  window.addEventListener('pagehide', () => { stopFinalEffects(); });
+  window.addEventListener('beforeunload', () => { stopFinalEffects(); });
+</script>
+</body>
+  </html>
